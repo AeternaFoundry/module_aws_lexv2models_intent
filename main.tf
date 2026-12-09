@@ -5861,5 +5861,14 @@ resource "aws_lexv2models_intent" "lexv2models_intents" {
       slot_id  = slot_priority.value.slot_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

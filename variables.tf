@@ -2140,6 +2140,10 @@ Optional:
     - slot_priority (block):
         - priority (required)
         - slot_id (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -5208,6 +5212,11 @@ EOT
       priority = number
       slot_id  = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
